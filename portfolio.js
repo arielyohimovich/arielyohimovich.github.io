@@ -109,79 +109,41 @@ if (prefersReducedMotion) {
 
 
 
-const legitdexVideo = document.getElementById("legitdexVideo");
-const legitdexCover = document.getElementById("legitdexCover");
-const legitdexVideoContainer =
-  document.getElementById("legitdexVideoContainer");
 
-function playLegitdexVideo() {
+// Click-to-play video thumbnails.
+// Each card uses ids: <id>Cover, <id>VideoContainer, <id>Video.
+function playVideo(id) {
+  const cover = document.getElementById(id + "Cover");
+  const container = document.getElementById(id + "VideoContainer");
+  const video = document.getElementById(id + "Video");
 
-  legitdexCover.style.display = "none";
+  // Only one video plays at a time
+  document.querySelectorAll(".legitdex-video-container.active").forEach(other => {
+    if (other !== container) stopVideo(null, other.id.replace(/VideoContainer$/, ""));
+  });
 
-  legitdexVideoContainer.classList.add("active");
+  cover.style.display = "none";
+  container.classList.add("active");
+  video.currentTime = 0;
 
-  legitdexVideo.currentTime = 0;
+  video.play().catch(error => {
+    // AbortError = playback was interrupted by stopVideo() before it started; not a failure
+    if (error.name === "AbortError") return;
 
-  legitdexVideo.play().catch(error => {
     console.error("Could not play video:", error);
-
-    legitdexCover.style.display = "block";
-    legitdexVideoContainer.classList.remove("active");
-
+    cover.style.display = "block";
+    container.classList.remove("active");
     alert("Unable to play video. Please check the MP4 file.");
   });
 }
 
-function stopLegitdexVideo(event) {
+function stopVideo(event, id) {
+  if (event) event.stopPropagation();
 
-  if (event) {
-    event.stopPropagation();
-  }
+  const video = document.getElementById(id + "Video");
+  video.pause();
+  video.currentTime = 0;
 
-  legitdexVideo.pause();
-  legitdexVideo.currentTime = 0;
-
-  legitdexVideoContainer.classList.remove("active");
-
-  legitdexCover.style.display = "block";
+  document.getElementById(id + "VideoContainer").classList.remove("active");
+  document.getElementById(id + "Cover").style.display = "block";
 }
-
-
-
-const spaceSurvivorVideo = document.getElementById("spaceSurvivorVideo");
-const spaceSurvivorCover = document.getElementById("spaceSurvivorCover");
-const spaceSurvivorVideoContainer =
-  document.getElementById("spaceSurvivorVideoContainer");
-
-function playspaceSurvivorVideo() {
-
-  spaceSurvivorCover.style.display = "none";
-
-  spaceSurvivorVideoContainer.classList.add("active");
-
-  spaceSurvivorVideo.currentTime = 0;
-
- spaceSurvivorVideo.play().catch(error => {
-    console.error("Could not play video:", error);
-
-    spaceSurvivorCover.style.display = "block";
-    spaceSurvivorVideoContainer.classList.remove("active");
-
-    alert("Unable to play video. Please check the MP4 file.");
-  });
-}
-
-function stopspaceSurvivorVideo(event) {
-
-  if (event) {
-    event.stopPropagation();
-  }
-
-  spaceSurvivorVideo.pause();
-  spaceSurvivorVideo.currentTime = 0;
-
-  spaceSurvivorVideoContainer.classList.remove("active");
-
-  spaceSurvivorCover.style.display = "block";
-}
-
