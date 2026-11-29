@@ -27,7 +27,6 @@ body, html {
   width: 100%;
   height: 100%;
   z-index: 0;
-  filter: blur(15px) contrast(1.2);
   pointer-events: none;
 }
 
@@ -40,6 +39,19 @@ body, html {
   padding-top: max(40px, env(safe-area-inset-top));
   padding-left: max(24px, env(safe-area-inset-left));
   padding-right: max(24px, env(safe-area-inset-right));
+}
+
+/* Soft dark glow behind the content so text stays readable over the background animation */
+.page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 85% 100% at 50% 50%,
+    rgba(8, 7, 12, 0.5) 0%,
+    rgba(8, 7, 12, 0.4) 60%,
+    rgba(8, 7, 12, 0) 100%);
 }
 
 a:focus-visible,
@@ -100,7 +112,9 @@ button:focus-visible {
 }
 
 .project-card {
-  background: rgba(255, 255, 255, 0.08);
+  /* Same 8% white tint as before; the page-colored layer underneath is invisible on the
+     plain background and only keeps text readable when bright ink flows behind the card */
+  background: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)), rgba(8, 7, 12, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);

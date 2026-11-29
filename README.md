@@ -43,10 +43,10 @@ I am a **Software Engineer**, **Full-Stack Curriculum Author**, and **Lecturer &
 
 ├── index.html              # Home page markup
 ├── style.css               # Home page styling (dark-mode & glassmorphism)
-├── script.js               # Home page interactive canvas fluid animation logic
+├── fluid.js                # WebGL ink-in-water background (shared by both pages)
 ├── portfolio.html          # Portfolio / projects showcase page markup
 ├── portfolio.css           # Portfolio page styling
-├── portfolio.js            # Portfolio page interactive canvas fluid animation logic
+├── portfolio.js            # Portfolio page click-to-play video logic
 ├── me.png                  # Profile picture
 ├── Ariel_Yohimovich_CV.pdf # Resume document
 └── README.md               # Repository documentation
