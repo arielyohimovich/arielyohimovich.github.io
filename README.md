@@ -2,7 +2,7 @@
 
 Welcome to the repository of my personal portfolio website! Designed with a dark neon WebGL fluid animation, clean glassmorphism UI, and direct access to my software engineering resume, LinkedIn, and GitHub projects.
 
-![Portfolio Preview](me.png)
+![Portfolio Preview](assets/images/me.png)
 
 
 ---
@@ -38,15 +38,20 @@ I am a **Software Engineer**, **Full-Stack Curriculum Author**, and **Lecturer &
 
 ## 📂 Project Structure
 
+The pages stay in the root (GitHub Pages serves `index.html` from there); styles, scripts and media live in folders. All paths are relative, so the site works both on GitHub Pages and when opened locally.
+
 ```text
 .
-
-├── index.html              # Home page markup
-├── style.css               # Home page styling (dark-mode & glassmorphism)
-├── fluid.js                # WebGL ink-in-water background (shared by both pages)
-├── portfolio.html          # Portfolio / projects showcase page markup
-├── portfolio.css           # Portfolio page styling
-├── portfolio.js            # Portfolio page click-to-play video logic
-├── me.png                  # Profile picture
-├── Ariel_Yohimovich_CV.pdf # Resume document
-└── README.md               # Repository documentation
+├── index.html                  # Home page
+├── portfolio.html              # Portfolio / projects page
+├── Ariel_Yohimovich_CV.pdf     # Resume (kept in the root so existing direct links keep working)
+├── README.md
+├── css/
+│   ├── style.css               # Home page styles (dark mode & glassmorphism)
+│   └── portfolio.css           # Portfolio page styles
+├── js/
+│   ├── fluid.js                # WebGL ink-in-water background (shared by both pages)
+│   └── portfolio.js            # Click-to-play project videos
+└── assets/
+    ├── images/                 # Profile photo and project thumbnails
+    └── videos/                 # Project demo videos (MP4)
