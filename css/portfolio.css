@@ -160,6 +160,23 @@ button:focus-visible {
 .thumb-llm {
   background: linear-gradient(135deg, #2a1f52, #12203a);
 }
+
+/* Course cards: the thumbnail is a plain image link, with the same hover zoom as the project thumbnails */
+.thumb-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.thumb-link img {
+  transition: transform 0.35s ease;
+}
+.thumb-link:hover img {
+  transform: scale(1.04);
+}
+/* Which part of a non-16:9 course image stays visible in the cropped thumbnail */
+.thumb-link img.focus-top { object-position: top; }
+.thumb-link img.focus-left { object-position: left; }
+.thumb-link img.focus-bottom { object-position: bottom; }
 .thumb-game {
   background: linear-gradient(135deg, #4a2210, #3a1220);
 }
