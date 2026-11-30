@@ -173,10 +173,6 @@ button:focus-visible {
 .thumb-link:hover img {
   transform: scale(1.04);
 }
-/* Which part of a non-16:9 course image stays visible in the cropped thumbnail */
-.thumb-link img.focus-top { object-position: top; }
-.thumb-link img.focus-left { object-position: left; }
-.thumb-link img.focus-bottom { object-position: bottom; }
 .thumb-game {
   background: linear-gradient(135deg, #4a2210, #3a1220);
 }
